@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "description": "OpenCode plugin that reads assistant responses aloud with an existing Kokoro-FastAPI server",
+  "license": "MIT",
   "main": "./src/index.ts",
   "exports": {
     ".": "./src/index.ts"

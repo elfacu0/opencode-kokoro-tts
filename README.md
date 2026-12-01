@@ -181,3 +181,7 @@ For an end-to-end check with mpv installed:
 - macOS: mpv works with the default CoreAudio output.
 - Windows: mpv IPC uses a named pipe; `player` may be an absolute path such as `C:\\Tools\\mpv.exe`.
 - If Kokoro returns a non-audio response or HTTP error, the sentence is skipped and OpenCode is unaffected.
+
+## License
+
+MIT
