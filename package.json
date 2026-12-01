@@ -1,0 +1,29 @@
+{
+  "name": "opencode-kokoro-tts",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "OpenCode plugin that reads assistant responses aloud with an existing Kokoro-FastAPI server",
+  "main": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "files": [
+    "src",
+    "README.md"
+  ],
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "node --experimental-strip-types --test tests/*.test.ts",
+    "tts:health": "curl -fsS http://localhost:8880/health"
+  },
+  "engines": {
+    "node": ">=22.6.0"
+  },
+  "devDependencies": {
+    "@opencode-ai/plugin": "1.4.6",
+    "@opencode/plugin": "2.4.3",
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.0"
+  }
+}
