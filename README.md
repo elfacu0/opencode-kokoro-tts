@@ -11,11 +11,9 @@ Reads OpenCode assistant responses aloud through an existing Kokoro-FastAPI serv
 
 If `mpv` is missing, TTS is skipped with a warning and OpenCode continues normally.
 
-## Install locally
+## Install globally
 
-Copy or clone this directory anywhere, then point OpenCode at it.
-
-The shipped `.opencode/opencode.json` already loads this plugin when OpenCode is started from this directory. To use it from another project, add the following to that project's `.opencode/opencode.json` (or global `~/.config/opencode/opencode.json`):
+Copy or clone this directory anywhere, then point OpenCode at it from your global config (`~/.config/opencode/opencode.jsonc` on Linux/macOS). This loads the plugin in every OpenCode instance for your user:
 
 ```json
 {
@@ -41,6 +39,8 @@ The shipped `.opencode/opencode.json` already loads this plugin when OpenCode is
   ]
 }
 ```
+
+To scope it to one project instead, put the same `plugin` entry in that project's `.opencode/opencode.json`.
 
 For OpenCode builds using the newer `plugins` config key:
 
@@ -112,7 +112,7 @@ Changing options reloads/restarts the plugin with OpenCode.
 /tts status
 ```
 
-On older OpenCode versions the `/tts` command is registered through the plugin config hook and intercepted before it reaches the model. On newer versions it is registered as a native plugin command.
+TTS is enabled by default; `/tts on` is only needed after `/tts off` in the current process. On OpenCode 1.19.3, any custom command still starts one extra assistant turn. The TTS action is already applied, so press `Esc` to cancel that turn. On newer versions the command is registered as a native plugin command.
 
 Pause/resume uses mpv's JSON IPC socket. If no mpv process is active, the command reports that mpv is unavailable.
 
